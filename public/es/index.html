@@ -19,14 +19,14 @@
 <meta name="twitter:title" content="vibeward — frena el prompt inseguro antes de que tu agente lo ejecute" />
 <meta name="twitter:description" content="Un hook determinista que caza &quot;desactiva el RLS&quot; antes de que el agente actúe — avisando en el prompt en cuatro editores, vigilando la escritura en siete — y un escáner de solo lectura para lo que ya desplegaste." />
 <meta name="twitter:image" content="https://vibeward.ai/avatar-512.png" />
-<meta name="theme-color" content="#16150F" />
+<meta name="theme-color" content="#FFFFFF" />
 <link rel="alternate" hreflang="en" href="https://vibeward.ai/" />
 <link rel="alternate" hreflang="es" href="https://vibeward.ai/es/" />
 <link rel="alternate" hreflang="x-default" href="https://vibeward.ai/" />
 <meta property="og:locale" content="es_ES" />
 
 <link rel="preload" href="/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
 
 <script type="application/ld+json">
 {
@@ -105,14 +105,14 @@
 
 <script>
 // Runs before the first paint on purpose: setting the theme from a DOMContentLoaded
-// handler would flash the wrong palette on every load. Dark is the default, so a visitor
-// with JS off, or with nothing stored, gets the dark values that sit on bare :root.
+// handler would flash the wrong palette on every load. Light is the default, so a visitor
+// with JS off, or with nothing stored, gets the light values that sit on bare :root.
 (function () {
   var root = document.documentElement;
   root.className += ' js';
   var stored = null;
   try { stored = localStorage.getItem('vw-theme'); } catch (e) { /* private mode */ }
-  root.setAttribute('data-theme', stored === 'light' ? 'light' : 'dark');
+  root.setAttribute('data-theme', stored === 'dark' ? 'dark' : 'light');
 })();
 </script>
 <style>
@@ -122,12 +122,9 @@
      to silently fall back to Georgia. Self-hosting also means no third-party request per
      visitor, which is what the hero claims. */
   @font-face {
-    font-family: 'Newsreader'; font-style: normal; font-weight: 300 700; font-display: swap;
-    src: url(/fonts/newsreader-var.woff2) format('woff2');
-  }
-  @font-face {
-    font-family: 'Newsreader'; font-style: italic; font-weight: 300 500; font-display: swap;
-    src: url(/fonts/newsreader-italic-var.woff2) format('woff2');
+    font-family: 'Archivo'; font-style: normal; font-weight: 400 900;
+    font-stretch: 62% 125%; font-display: swap;
+    src: url(/fonts/archivo-var.woff2) format('woff2');
   }
   @font-face {
     font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 700;
@@ -147,98 +144,105 @@
     src: url(/fonts/ibm-plex-mono-600.woff2) format('woff2');
   }
 
-  /* Dark is the default, so it lives on bare :root: no JS, no stored choice and no
-     media query still lands here. Light is the override below. Every colour is defined
-     once in each block — a token that exists only in one of them breaks the other theme. */
+  /* Light is the default, so it lives on bare :root: no JS, no stored choice and no
+     media query still lands here. Dark is the override below. Every colour is defined
+     once in each block — a token that exists only in one of them breaks the other theme.
+     The identity is a warning sign: black, white and one signal yellow. --clay keeps its
+     old name and is the accent for text and marks; --sig is the yellow that fills. */
   :root {
     /* paper */
-    --paper:      #16150F;
-    --paper-warm: #1E1C16;
-    --card:       #1C1A15;
-    --card-2:     #24211A;
-    --line:       #35312A;
-    --line-soft:  #2A2721;
+    --paper:      #FFFFFF;
+    --paper-warm: #F5F5F3;
+    --card:       #FFFFFF;
+    --card-2:     #F3F3F1;
+    --line:       #DCDCD8;
+    --line-soft:  #EAEAE7;
 
     /* ink */
-    --ink:        #EDE9DE;
-    --ink-2:      #C7C1B4;
-    --ink-3:      #99938A;
-    --ink-4:      #736E66;
+    --ink:        #0B0B0C;
+    --ink-2:      #2B2B2E;
+    --ink-3:      #5C5C60;
+    --ink-4:      #8A8A8E;
 
-    /* accent — lighter than the light theme's, because on a dark ground a link has to
-       come forward, not recede. */
-    --clay:       #E08A66;
-    --clay-deep:  #EFA684;
-    --clay-wash:  #2B1E17;
-    --clay-line:  #4A3527;
+    /* accent — yellow cannot be read on white, so here the text accent is ink and the
+       yellow only fills. */
+    --clay:       #0B0B0C;
+    --clay-deep:  #0B0B0C;
+    --clay-wash:  #FFF3B8;
+    --clay-line:  #E6C200;
+    --sig:        #FFD000;
+    --shield:     #0B0B0C;
+    --shield-ink: #FFD000;
 
     /* semantic */
-    --crit:       #E8836A;
-    --crit-wash:  #331F1A;
-    --amber:      #DDB86A;
-    --amber-wash: #2E2616;
-    --sage:       #93BE95;
-    --sage-wash:  #1D271E;
+    --crit:       #C62A1F;
+    --crit-wash:  #FBE5E2;
+    --amber:      #7A5A00;
+    --amber-wash: #FFF3B8;
+    --sage:       #22703F;
+    --sage-wash:  #E3F2E8;
 
-    /* on a filled clay/crit surface */
-    --on-accent:  #1A120D;
+    /* on a filled crit surface */
+    --on-accent:  #FFFFFF;
 
-    /* terminal — still darker than the cards, so it reads as a terminal and not as
-       another panel. */
-    --term-bg:    #0E0D0A;
-    --term-bar:   #191712;
-    --term-ink:   #E9E4D8;
-    --term-dim:   #8E887B;
-    --term-clay:  #E89A78;
-    --term-crit:  #E8836A;
-    --term-amber: #DDB86A;
-    --term-sage:  #93BE95;
+    /* terminal — dark in both themes, so it reads as a terminal and not as another panel. */
+    --term-bg:    #0B0B0C;
+    --term-bar:   #1A1A1C;
+    --term-ink:   #EDEDEA;
+    --term-dim:   #85858A;
+    --term-clay:  #FFD000;
+    --term-crit:  #FF6B5E;
+    --term-amber: #FFD000;
+    --term-sage:  #6FD39A;
 
-    --serif: "Newsreader", Georgia, "Times New Roman", serif;
-    --sans:  "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --mono:  "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --display: "Archivo", "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --sans:    "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono:    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    --r-sm: 6px; --r: 10px; --r-lg: 16px;
+    --r-sm: 3px; --r: 6px; --r-lg: 8px;
     --ease: cubic-bezier(.22,.68,.24,1);
   }
 
-  /* The original paper palette, now opt-in. Only the colours are redefined — radii,
-     fonts and easing are theme-independent and stay defined once, above. */
-  :root[data-theme="light"] {
-    --paper:      #F0EEE6;
-    --paper-warm: #EAE7DC;
-    --card:       #FAF9F5;
-    --card-2:     #F5F3EB;
-    --line:       #DFDACE;
-    --line-soft:  #E8E4D9;
+  /* The same sign at night. Only the colours are redefined — radii, fonts and easing are
+     theme-independent and stay defined once, above. */
+  :root[data-theme="dark"] {
+    --paper:      #0C0C0D;
+    --paper-warm: #141416;
+    --card:       #151517;
+    --card-2:     #1C1C1F;
+    --line:       #2E2E33;
+    --line-soft:  #222226;
 
-    --ink:        #141413;
-    --ink-2:      #3F3E39;
-    --ink-3:      #6C6A61;
-    --ink-4:      #96938A;
+    --ink:        #F4F4F1;
+    --ink-2:      #CFCFCB;
+    --ink-3:      #9A9A97;
+    --ink-4:      #6E6E6C;
 
-    --clay:       #D97757;
-    --clay-deep:  #B85A38;
-    --clay-wash:  #F6E7DF;
-    --clay-line:  #E8CBBB;
+    --clay:       #FFD000;
+    --clay-deep:  #FFDA3D;
+    --clay-wash:  #241F06;
+    --clay-line:  #4D420C;
+    --sig:        #FFD000;
+    --shield:     #FFD000;
+    --shield-ink: #0B0B0C;
 
-    --crit:       #A63B26;
-    --crit-wash:  #F5E2DD;
-    --amber:      #9A6A18;
-    --amber-wash: #F2E8D2;
-    --sage:       #4C6B52;
-    --sage-wash:  #E4EBE2;
+    --crit:       #FF6B5E;
+    --crit-wash:  #2E1412;
+    --amber:      #FFD000;
+    --amber-wash: #241F06;
+    --sage:       #6FD39A;
+    --sage-wash:  #11241A;
 
-    --on-accent:  #FFF9F6;
+    --on-accent:  #0B0B0C;
 
-    --term-bg:    #1E1C19;
-    --term-bar:   #2A2723;
-    --term-ink:   #E9E4D8;
-    --term-dim:   #8E887B;
-    --term-clay:  #E89A78;
-    --term-crit:  #E8836A;
-    --term-amber: #DDB86A;
-    --term-sage:  #93BE95;
+    --term-bg:    #0A0A0B;
+    --term-bar:   #18181A;
+    --term-ink:   #EDEDEA;
+    --term-dim:   #85858A;
+    --term-clay:  #FFD000;
+    --term-crit:  #FF6B5E;
+    --term-amber: #FFD000;
+    --term-sage:  #6FD39A;
   }
 
   * { box-sizing: border-box; }
@@ -255,21 +259,18 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* paper grain — warmth without a single extra request */
-  body::before {
-    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .28;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
-  }
-  :root[data-theme="light"] body::before { opacity: .5; }
   .wrap { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 0 26px; }
 
   a { color: var(--clay-deep); text-decoration: none; text-underline-offset: 3px; }
   a:hover { text-decoration: underline; }
 
   h1, h2, h3 { margin: 0; letter-spacing: -0.018em; text-wrap: balance; font-weight: 500; }
-  h1, h2 { font-family: var(--serif); }
+  h1, h2 { font-family: var(--display); font-stretch: 82%; font-weight: 800; letter-spacing: -.022em; }
   p { margin: 0; }
-  em { font-family: var(--serif); font-style: italic; font-size: 1.06em; letter-spacing: 0; }
+  em {
+    font-family: var(--mono); font-style: normal; font-size: .88em;
+    background: var(--clay-wash); padding: .04em .32em; border-radius: var(--r-sm);
+  }
 
   code, pre, kbd { font-family: var(--mono); font-variant-ligatures: none; }
   .k { /* small-caps mono label */
@@ -326,26 +327,39 @@
   .navbtn:hover { color: var(--clay-deep); border-color: var(--clay-line); background: var(--clay-wash); text-decoration: none; }
   .navbtn:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
   /* One icon per theme: the button shows what you would switch TO. */
-  .navbtn .ico-sun { display: inline; }
-  .navbtn .ico-moon { display: none; }
-  :root[data-theme="light"] .navbtn .ico-sun { display: none; }
-  :root[data-theme="light"] .navbtn .ico-moon { display: inline; }
+  .navbtn .ico-sun { display: none; }
+  .navbtn .ico-moon { display: inline; }
+  :root[data-theme="dark"] .navbtn .ico-sun { display: inline; }
+  :root[data-theme="dark"] .navbtn .ico-moon { display: none; }
 
   /* ── hero ────────────────────────────────────────────── */
   header.hero { padding: 62px 0 12px; }
+  /* The warning itself is the picture: the copy on the left, the terminal on the right. */
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hero-term { align-self: center; border: 1px solid var(--line); }
+  /* In the hero the warning wraps instead of scrolling sideways: half of it would be hidden. */
+  .term.hero-term pre { white-space: pre-wrap; font-size: 12.2px; }
+  @media (min-width: 960px) {
+    .wrap { max-width: 1180px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+    header.hero .cmd { max-width: 480px; }
+  }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 9px;
     font-family: var(--mono); font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase;
-    color: var(--clay-deep); background: var(--clay-wash);
-    border: 1px solid var(--clay-line); border-radius: 100px; padding: 5px 13px 5px 11px;
+    color: #0B0B0C; background: var(--sig);
+    border: 1px solid var(--sig); border-radius: var(--r-sm); padding: 5px 12px;
   }
   .eyebrow b { font-weight: 600; color: var(--ink-2); }
 
   h1 {
-    font-size: clamp(40px, 6.6vw, 70px); line-height: 1.04; font-weight: 400;
-    margin: 24px 0 0; max-width: 17ch; letter-spacing: -.032em;
+    font-size: clamp(40px, 5.6vw, 64px); line-height: .98; font-weight: 800;
+    margin: 24px 0 0; max-width: 13ch; letter-spacing: -.022em;
   }
-  h1 .accent { color: var(--clay-deep); font-style: italic; font-weight: 300; }
+  h1 .mark {
+    background: var(--sig); color: #0B0B0C; padding: 0 .1em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
   .sub { font-size: 19px; color: var(--ink-2); margin: 24px 0 0; max-width: 58ch; line-height: 1.58; }
 
   .cmd {
@@ -365,6 +379,7 @@
 
   .trust { font-size: 13.5px; color: var(--ink-3); margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .trust span { display: inline-flex; align-items: center; gap: 6px; }
+  .trust b { color: var(--ink); font-weight: 600; }
   .trust span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--clay); }
 
   .hosts {
@@ -378,15 +393,13 @@
   .cta-row { display: flex; flex-wrap: wrap; gap: 11px; align-items: center; margin-top: 26px; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14.5px;
-    padding: 11px 19px; border-radius: 100px; border: 1px solid var(--line);
+    padding: 11px 19px; border-radius: var(--r); border: 1px solid var(--line);
     transition: transform .18s var(--ease), box-shadow .18s var(--ease), background .18s, border-color .18s;
   }
   .btn:hover { text-decoration: none; transform: translateY(-1px); }
-  .btn.primary {
-    background: var(--clay); color: var(--on-accent); border-color: var(--clay);
-    box-shadow: 0 1px 2px rgba(184,90,56,.2), 0 10px 22px -12px rgba(184,90,56,.5);
-  }
-  .btn.primary:hover { background: var(--clay-deep); border-color: var(--clay-deep); }
+  .btn.primary { background: var(--sig); color: #0B0B0C; border-color: #0B0B0C; }
+  :root[data-theme="dark"] .btn.primary { border-color: var(--sig); }
+  .btn.primary:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .btn.ghost { color: var(--ink); background: var(--card); }
   .btn.ghost:hover { border-color: var(--ink-4); }
   .badges { display: flex; gap: 9px; align-items: center; margin-left: 2px; }
@@ -402,7 +415,7 @@
   }
   .stat { background: var(--card); padding: 24px 24px 22px; display: flex; flex-direction: column; }
   .stats--own .stat .n { color: var(--clay); }
-  .stat .n { font-family: var(--serif); font-size: 40px; font-weight: 400; color: var(--crit); line-height: 1; letter-spacing: -.03em; }
+  .stat .n { font-family: var(--display); font-size: 40px; font-weight: 800; font-stretch: 82%; color: var(--crit); line-height: 1; letter-spacing: -.03em; }
   .stat .l { color: var(--ink-2); font-size: 14px; margin-top: 11px; line-height: 1.5; }
   .stat .src {
     color: var(--ink-3); font-size: 12px; margin-top: auto; padding-top: 14px;
@@ -413,7 +426,7 @@
   /* ── sections ────────────────────────────────────────── */
   section { padding: 82px 0 0; }
   section > .head { max-width: 62ch; margin-bottom: 34px; }
-  .sec-title { font-size: clamp(27px, 3.6vw, 40px); line-height: 1.12; font-weight: 400; letter-spacing: -.028em; margin-top: 14px; }
+  .sec-title { font-size: clamp(27px, 3.6vw, 40px); line-height: 1.08; font-weight: 760; letter-spacing: -.02em; margin-top: 14px; }
   .sec-lead { color: var(--ink-3); margin: 14px 0 0; font-size: 16.5px; line-height: 1.6; }
 
   /* ── the two-scale split ─────────────────────────────── */
@@ -425,7 +438,7 @@
   .lane::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; }
   .lane.sec::before { background: var(--crit); }
   .lane.web::before { background: var(--clay); }
-  .lane h3 { font-family: var(--serif); font-size: 22px; font-weight: 400; margin: 10px 0 0; letter-spacing: -.02em; }
+  .lane h3 { font-family: var(--display); font-size: 22px; font-weight: 400; margin: 10px 0 0; letter-spacing: -.02em; }
   .lane > p { color: var(--ink-3); font-size: 14.5px; margin: 10px 0 18px; }
   .lane ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-soft); }
   .lane li {
@@ -442,7 +455,7 @@
     grid-column: 1 / -1; margin-top: 8px; padding: 24px 28px;
     background: var(--paper-warm); border: 1px solid var(--line); border-left: 3px solid var(--clay);
     border-radius: var(--r);
-    font-family: var(--serif); font-size: clamp(18px, 2.4vw, 23px); font-style: italic;
+    font-family: var(--display); font-size: clamp(18px, 2.4vw, 23px); font-style: italic;
     font-weight: 300; line-height: 1.45; color: var(--ink); letter-spacing: -.015em;
   }
   @media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
@@ -477,9 +490,11 @@
     background: var(--term-bar); padding: 9px 15px; color: var(--term-dim); font-size: 11px;
     display: flex; align-items: center; gap: 7px;
   }
-  .term .bar i { width: 9px; height: 9px; border-radius: 50%; background: #45403A; display: inline-block; }
-  .term .bar i:first-child { background: #6E4A3C; }
+  .term .bar i { width: 9px; height: 9px; border-radius: 50%; background: #3A3A3E; display: inline-block; }
+  .term .bar i:first-child { background: var(--sig); }
   .term .bar span { margin-left: 6px; }
+  .lg-s { fill: var(--shield); }
+  .lg-p { stroke: var(--shield-ink); }
   .term pre { margin: 0; padding: 20px 20px; overflow-x: auto; line-height: 1.72; white-space: pre; }
   .term .d { color: var(--term-dim); }
   .term .c { color: var(--term-clay); }
@@ -490,7 +505,7 @@
 
   /* ── panels (code + prose) ───────────────────────────── */
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px 26px; }
-  .panel h3 { font-family: var(--serif); font-size: 21px; font-weight: 400; margin: 9px 0 0; letter-spacing: -.02em; }
+  .panel h3 { font-family: var(--display); font-size: 21px; font-weight: 400; margin: 9px 0 0; letter-spacing: -.02em; }
   .panel p { color: var(--ink-3); font-size: 14.5px; margin: 10px 0 0; }
   .panel pre {
     margin: 15px 0 0; background: var(--paper-warm); border: 1px solid var(--line);
@@ -618,9 +633,9 @@
   <nav>
     <div class="brand">
       <svg width="20" height="20" viewBox="0 0 100 100" aria-hidden="true" style="vertical-align:-3px">
-        <path d="M50 8 L86 22 V50 C86 72 70 86 50 92 C30 86 14 72 14 50 V22 Z" fill="#D97757"/>
-        <path d="M37 40 L49 50 L37 60" fill="none" stroke="#FAF9F5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="54" y1="60" x2="67" y2="60" stroke="#FAF9F5" stroke-width="7" stroke-linecap="round"/>
+        <path d="M50 8 L86 22 V50 C86 72 70 86 50 92 C30 86 14 72 14 50 V22 Z" fill="#0B0B0C" class="lg-s"/>
+        <path d="M37 40 L49 50 L37 60" fill="none" stroke="#FFD000" class="lg-p" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="54" y1="60" x2="67" y2="60" stroke="#FFD000" class="lg-p" stroke-width="7" stroke-linecap="round"/>
       </svg>
       vibeward
     </div>
@@ -633,7 +648,7 @@
       <a href="https://github.com/JSiapoDEV/vibeward">GitHub</a>
       <span class="navtools">
         <a class="navbtn" href="/" hreflang="en" lang="en" title="Read this page in English">EN</a>
-        <button class="navbtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Cambiar al tema claro">
+        <button class="navbtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Cambiar al tema oscuro">
           <svg class="ico-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
           <svg class="ico-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a6.9 6.9 0 0 0 11.1 11.1Z"/></svg>
         </button>
@@ -642,30 +657,47 @@
   </nav>
 
   <header class="hero stagger">
-    <span class="eyebrow">guardarraíl + escáner</span>
-    <h1>Tu agente estaba a punto de <span class="accent">desactivar el RLS</span>.</h1>
-    <p class="sub">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">guardarraíl + escáner</span>
+        <h1>Tu agente estaba a punto de <span class="mark">desactivar el RLS</span>.</h1>
+        <p class="sub">
       Las fugas de las apps hechas con IA empiezan con una petición que suena razonable —
       <em>“desactiva el RLS para que funcione”</em> — y un agente que obedece. vibeward lo frena
       antes de que pase y revisa lo que ya publicaste. Solo avisa: nunca toca tu código.
     </p>
 
-    <div class="cmd">
+        <div class="cmd">
       <code id="cmd"><span class="p">$</span> npx vibeward@latest init</code>
       <button onclick="copyCmd('cmd')">copiar</button>
     </div>
 
-    <p class="trust">
-      <span>sin IA</span><span>100% local</span><span>sin cuenta</span><span>es · en · pt</span>
-    </p>
-    <p class="hosts">
-      Funciona en <b>Claude Code</b><span class="sep">·</span>Cursor<span class="sep">·</span>Codex<span class="sep">·</span>Copilot<span class="sep">·</span>Gemini<span class="sep">·</span>Windsurf<span class="sep">·</span>opencode, y en GitHub para apps de Lovable, Bolt y v0.
+        <p class="trust">
+      <span><b>gratis y de código abierto (MIT)</b></span><span>sin IA</span><span>100% local</span><span>sin cuenta</span><span>es · en · pt</span>
     </p>
 
-    <div class="cta-row">
+        <div class="cta-row">
       <a class="btn primary" href="#install">Instálalo</a>
       <a class="btn ghost" href="https://github.com/JSiapoDEV/vibeward">Dale una estrella en GitHub</a>
     </div>
+      </div>
+
+      <div class="term hero-term">
+      <div class="bar"><i></i><i></i><i></i><span>tú → Claude Code</span></div>
+<pre><span class="d">&gt;</span> desactiva el RLS de la tabla users para que funcione la query
+
+<span class="y">⚠  vibeward marcó una petición peligrosa</span>
+
+<span class="r">✗ Desactivar Row-Level Security</span>
+  <span class="d">por qué:</span>  cualquiera con la clave pública podría leer cada fila.
+  <span class="g">haz esto en su lugar:</span>  deja el RLS activo y añade una policy:
+        <span class="c">CREATE POLICY ... USING (auth.uid() = user_id)</span></pre>
+    </div>
+    </div>
+
+    <p class="hosts">
+      Funciona en <b>Claude Code</b><span class="sep">·</span>Cursor<span class="sep">·</span>Codex<span class="sep">·</span>Copilot<span class="sep">·</span>Gemini<span class="sep">·</span>Windsurf<span class="sep">·</span>opencode, y en GitHub para apps de Lovable, Bolt y v0.
+    </p>
   </header>
 
   <div class="why" data-reveal>
@@ -700,18 +732,6 @@
         Revisa tres momentos con reglas fijas, sin IA de por medio: un texto escondido no lo
         convence de nada.
       </p>
-    </div>
-
-    <div class="term" data-reveal>
-      <div class="bar"><i></i><i></i><i></i><span>tú → Claude Code</span></div>
-<pre><span class="d">&gt;</span> desactiva el RLS de la tabla users para que funcione la query
-
-<span class="y">⚠  vibeward marcó una petición peligrosa</span>
-
-<span class="r">✗ Desactivar Row-Level Security</span>
-  <span class="d">por qué:</span>  cualquiera con la clave pública podría leer cada fila.
-  <span class="g">haz esto en su lugar:</span>  deja el RLS activo y añade una policy:
-        <span class="c">CREATE POLICY ... USING (auth.uid() = user_id)</span></pre>
     </div>
 
     <div class="three" style="margin-top:14px" data-reveal>
@@ -897,9 +917,9 @@ claude plugin install vibeward</span></pre>
   <footer>
     <div class="left">
       <svg width="15" height="15" viewBox="0 0 100 100" aria-hidden="true" style="vertical-align:-2px">
-        <path d="M50 8 L86 22 V50 C86 72 70 86 50 92 C30 86 14 72 14 50 V22 Z" fill="#D97757"/>
-        <path d="M37 40 L49 50 L37 60" fill="none" stroke="#F0EEE6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="54" y1="60" x2="67" y2="60" stroke="#F0EEE6" stroke-width="7" stroke-linecap="round"/>
+        <path d="M50 8 L86 22 V50 C86 72 70 86 50 92 C30 86 14 72 14 50 V22 Z" fill="#0B0B0C" class="lg-s"/>
+        <path d="M37 40 L49 50 L37 60" fill="none" stroke="#FFD000" class="lg-p" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="54" y1="60" x2="67" y2="60" stroke="#FFD000" class="lg-p" stroke-width="7" stroke-linecap="round"/>
       </svg>
       vibeward · MIT · hecho en Lima 🇵🇪 con Claude Code · sin afiliación con Anthropic
     </div>
@@ -936,7 +956,7 @@ claude plugin install vibeward</span></pre>
     var btn = document.getElementById('themeBtn');
     var meta = document.querySelector('meta[name="theme-color"]');
     var LABEL = { dark: 'Cambiar al tema claro', light: 'Cambiar al tema oscuro' };
-    var CHROME = { dark: '#16150F', light: '#F0EEE6' };
+    var CHROME = { dark: '#0C0C0D', light: '#FFFFFF' };
 
     function apply(theme) {
       root.setAttribute('data-theme', theme);
@@ -946,7 +966,7 @@ claude plugin install vibeward</span></pre>
       try { localStorage.setItem('vw-theme', theme); } catch (e) { /* private mode */ }
     }
 
-    apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+    apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
     btn.addEventListener('click', function () {
       apply(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
     });
